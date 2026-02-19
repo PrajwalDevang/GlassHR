@@ -1,0 +1,144 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "GlassHR",
+      "aesthetic": "Apple-Inspired Floating Glass",
+      "core_philosophy": "Clarity, Depth, Deference. The UI should feel like a physical layer of frosted glass floating over a dynamic background.",
+      "vibe": "Premium, Calm, Futuristic, Organized."
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Plus Jakarta Sans, sans-serif",
+        "body": "Manrope, sans-serif",
+        "mono": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-4xl md:text-5xl font-bold tracking-tight",
+        "h2": "text-3xl md:text-4xl font-semibold tracking-tight",
+        "h3": "text-2xl font-semibold tracking-normal",
+        "body_lg": "text-lg leading-relaxed",
+        "body_base": "text-base leading-relaxed text-slate-600",
+        "caption": "text-sm font-medium text-slate-500 uppercase tracking-wider"
+      },
+      "rules": "Headings must be dark slate (#1F2937). Body text should have high readability. Avoid pure black."
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "main": "#3B5BDB",
+          "gradient_start": "#3B5BDB",
+          "gradient_end": "#7950F2",
+          "foreground": "#FFFFFF"
+        },
+        "accent": {
+          "main": "#12B886",
+          "foreground": "#FFFFFF"
+        },
+        "background": {
+          "page": "linear-gradient(135deg, #F8F9FA 0%, #E9ECEF 100%)",
+          "glass_panel": "rgba(255, 255, 255, 0.65)",
+          "glass_panel_hover": "rgba(255, 255, 255, 0.75)",
+          "glass_border": "rgba(255, 255, 255, 0.4)"
+        },
+        "text": {
+          "primary": "#1F2937",
+          "secondary": "#6B7280",
+          "muted": "#9CA3AF"
+        },
+        "status": {
+          "success": "#10B981",
+          "warning": "#F59E0B",
+          "error": "#EF4444",
+          "info": "#3B82F6"
+        }
+      },
+      "gradients": {
+        "primary_btn": "bg-gradient-to-r from-[#3B5BDB] to-[#7950F2] hover:opacity-90 transition-opacity",
+        "glass_surface": "bg-white/60 backdrop-blur-xl border border-white/40 shadow-sm"
+      }
+    },
+    "layout": {
+      "desktop": {
+        "structure": "Floating Sidebar (Left) + Floating Header (Top) + Bento Grid Content (Center)",
+        "spacing": "p-6 gap-6",
+        "container": "max-w-[1600px] mx-auto h-screen overflow-hidden p-4"
+      },
+      "mobile": {
+        "structure": "Top Header + Scrollable Content + Bottom Glass Nav Bar",
+        "spacing": "p-4 gap-4"
+      },
+      "grid_system": "grid grid-cols-1 md:grid-cols-12 gap-6"
+    },
+    "components": {
+      "glass_card": {
+        "base": "rounded-2xl bg-white/60 backdrop-blur-xl border border-white/40 shadow-sm transition-all duration-300",
+        "hover": "hover:bg-white/70 hover:shadow-md hover:-translate-y-1",
+        "usage": "Use for all dashboard widgets, stats, and content containers."
+      },
+      "buttons": {
+        "primary": "h-10 px-6 rounded-full bg-gradient-to-r from-[#3B5BDB] to-[#7950F2] text-white font-medium shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/40 transition-all active:scale-95",
+        "secondary": "h-10 px-6 rounded-full bg-white/50 text-slate-700 border border-white/40 hover:bg-white/80 transition-all",
+        "ghost": "h-10 px-4 rounded-full text-slate-600 hover:bg-slate-100/50 transition-all"
+      },
+      "inputs": {
+        "style": "h-11 rounded-xl bg-white/50 border border-white/40 px-4 text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#3B5BDB]/20 focus:bg-white/80 transition-all"
+      },
+      "sidebar": {
+        "style": "fixed left-4 top-4 bottom-4 w-64 rounded-3xl bg-white/70 backdrop-blur-2xl border border-white/50 shadow-xl z-50 hidden lg:flex flex-col justify-between p-6"
+      },
+      "header": {
+        "style": "sticky top-4 z-40 mx-4 mb-6 rounded-2xl bg-white/60 backdrop-blur-xl border border-white/40 shadow-sm px-6 py-3 flex items-center justify-between"
+      }
+    },
+    "motion": {
+      "page_transition": {
+        "initial": { "opacity": 0, "y": 20, "scale": 0.98 },
+        "animate": { "opacity": 1, "y": 0, "scale": 1 },
+        "exit": { "opacity": 0, "y": -20, "scale": 0.98 },
+        "transition": { "duration": 0.4, "ease": [0.22, 1, 0.36, 1] }
+      },
+      "hover_lift": "transition-transform duration-300 hover:-translate-y-1",
+      "stagger_children": 0.1
+    },
+    "assets": {
+      "images": {
+        "login_bg": "https://images.unsplash.com/photo-1679332641130-180b34493245?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "dashboard_abstract": "https://images.unsplash.com/photo-1680092628759-31e4fd47d024?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "team_placeholder": "https://images.pexels.com/photos/5946217/pexels-photo-5946217.jpeg",
+        "user_avatar_default": "https://api.dicebear.com/7.x/avataaars/svg?seed=Felix"
+      },
+      "icons": "Use Lucide React icons. Stroke width 1.5px for elegance."
+    }
+  },
+  "instructions_to_main_agent": {
+    "general": [
+      "Implement the 'GlassHR' design system strictly.",
+      "Use 'Plus Jakarta Sans' for headings and 'Manrope' for body. Import them via Google Fonts in index.css.",
+      "Ensure all glass panels have 'backdrop-blur-xl' and a subtle white border.",
+      "Do NOT use solid white backgrounds for cards; always use semi-transparent white.",
+      "The layout must feel 'floating'. The sidebar and main content should have gaps between them and the screen edges.",
+      "Use 'framer-motion' for smooth entrance animations on all pages.",
+      "For the Dashboard, use a Bento Grid layout (grid-cols-12) with varying col-spans for widgets.",
+      "Ensure the app is fully responsive. On mobile, hide the sidebar and use a bottom navigation bar.",
+      "Use 'recharts' for data visualization, styled with the app's color palette."
+    ],
+    "specific_pages": {
+      "login": "Split screen. Left: Glass form over abstract 3D background. Right: Feature highlights or Testimonial.",
+      "dashboard": "Top: Welcome message + Quick Stats. Middle: Activity Chart (Big) + Upcoming Leaves (Small). Bottom: Recent Activity.",
+      "employee_list": "Table view but with glass rows. Hovering a row should highlight it with a soft gradient.",
+      "attendance": "Large circular progress for 'Hours Worked'. distinct 'Punch In/Out' slider or large button."
+    },
+    "accessibility": [
+      "Ensure text contrast is sufficient on glass backgrounds. Use darker grays (#1F2937) for text.",
+      "Add 'aria-label' to all icon-only buttons.",
+      "Focus states must be visible (ring-2 ring-indigo-500/50)."
+    ]
+  },
+  "universal_guidelines": [
+    "Avoid generic 'AI slop' designs. Be bold with spacing (p-8, p-10).",
+    "No gradients for text unless it's a very large hero title.",
+    "Use 'sonner' for toast notifications.",
+    "All interactive elements must have 'data-testid'.",
+    "Use 'lucide-react' for icons."
+  ]
+}
